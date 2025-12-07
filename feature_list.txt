@@ -1,0 +1,129 @@
+ENGINEERED FEATURES LIST
+================================================================================
+
+
+Temporal (14 features):
+--------------------------------------------------------------------------------
+  - year
+  - month
+  - day
+  - day_of_week
+  - quarter
+  - day_of_year
+  - week_of_year
+  - is_weekend
+  - is_month_start
+  - is_month_end
+  - is_quarter_start
+  - is_quarter_end
+  - season
+  - is_winter
+
+Lagged (15 features):
+--------------------------------------------------------------------------------
+  - ng_lag_1
+  - ng_lag_3
+  - ng_lag_7
+  - ng_lag_14
+  - ng_lag_30
+  - crude oil ( WTI)_lag_1
+  - crude oil ( WTI)_lag_7
+  - Conventional Gasoline_lag_1
+  - Conventional Gasoline_lag_7
+  -  RBOB_lag_1
+  -  RBOB_lag_7
+  - Ultra-Low Sulfur CARB Diesel_lag_1
+  - Ultra-Low Sulfur CARB Diesel_lag_7
+  - ng_return_lag1
+  - ng_diff_lag1
+
+Rolling_Stats (30 features):
+--------------------------------------------------------------------------------
+  - ng_ma_7
+  - ng_std_7
+  - ng_min_7
+  - ng_max_7
+  - oil_ma_7
+  - oil_std_7
+  - ng_ma_14
+  - ng_std_14
+  - ng_min_14
+  - ng_max_14
+  - oil_ma_14
+  - oil_std_14
+  - ng_ma_30
+  - ng_std_30
+  - ng_min_30
+  - ng_max_30
+  - oil_ma_30
+  - oil_std_30
+  - ng_ma_60
+  - ng_std_60
+  - ng_min_60
+  - ng_max_60
+  - oil_ma_60
+  - oil_std_60
+  - ng_ema_7
+  - ng_ema_14
+  - ng_ema_30
+  - ng_dist_ma_7
+  - ng_dist_ma_14
+  - ng_dist_ma_30
+
+Price_Change (16 features):
+--------------------------------------------------------------------------------
+  - ng_return
+  - ng_return_lag1
+  - ng_diff
+  - ng_diff_lag1
+  - ng_momentum_7
+  - ng_momentum_14
+  - ng_momentum_30
+  - ng_volatility_7
+  - ng_volatility_14
+  - ng_volatility_30
+  - ng_dist_ma_7
+  - ng_dist_ma_14
+  - ng_dist_ma_30
+  - ng_macd_diff
+  - oil_return
+  - oil_momentum_7
+
+Technical (9 features):
+--------------------------------------------------------------------------------
+  - ng_rsi_14
+  - ng_macd
+  - ng_macd_signal
+  - ng_macd_diff
+  - ng_bb_upper_20
+  - ng_bb_lower_20
+  - ng_bb_width_20
+  - ng_bb_position_20
+  - oil_rsi_14
+
+Interaction (5 features):
+--------------------------------------------------------------------------------
+  - oil_usd_interaction
+  - energy_basket_avg
+  - ng_energy_spread
+  - oil_ng_spread
+  - oil_ng_ratio
+
+Original (16 features):
+--------------------------------------------------------------------------------
+  - crude oil ( WTI)
+  - Heating Oil 
+  - Conventional Gasoline
+  -  RBOB
+  - Ultra-Low Sulfur CARB Diesel
+  - Kerosene-Type Jet Fuel
+  - Propane 
+  - Natural GAZ
+  - DJIA
+  - NASDAQ
+  - sp500
+  - bitcoin
+  - USD FUTURE INDEX
+  - gold
+  - Silver
+  -  copper

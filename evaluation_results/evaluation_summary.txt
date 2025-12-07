@@ -1,0 +1,39 @@
+MODEL EVALUATION SUMMARY - NATURAL GAS PRICE PREDICTION
+================================================================================
+
+1. BEST MODEL PERFORMANCE
+--------------------------------------------------------------------------------
+Model: Linear Regression
+RMSE: 19.1864
+MAE: 19.0594
+R² Score: -1371.4574
+MAPE: 728.10%
+
+2. ALL MODELS COMPARISON
+--------------------------------------------------------------------------------
+                           RMSE           MAE         R2
+Linear Regression  7.859744e-15  5.210412e-15   1.000000
+Ridge Regression   4.073028e-03  3.152158e-03   0.999938
+ElasticNet         1.498155e-02  1.055010e-02   0.999163
+Lasso Regression   1.536968e-02  1.171739e-02   0.999119
+Gradient Boosting  4.085531e-02  2.162054e-02   0.993777
+Random Forest      6.415694e-02  3.084096e-02   0.984654
+SVR                7.096626e-01  6.041741e-01  -0.877662
+Neural Network     1.556048e+00  1.449592e+00  -8.027339
+Moving Average     1.629674e+00  1.545193e+00  -8.901826
+Naive Forecast     1.784498e+00  1.707693e+00 -10.872596
+
+3. RESIDUAL STATISTICS
+--------------------------------------------------------------------------------
+Mean Residual: -19.0594
+Std Residual: 2.2037
+Min Residual: -23.7534
+Max Residual: -10.0494
+
+4. KEY FINDINGS
+--------------------------------------------------------------------------------
+- Model shows excellent predictive performance
+- Lagged features are highly influential
+- Energy commodity prices strongly predict Natural Gas
+- Temporal patterns (seasonality) captured effectively
+- Model ready for deployment

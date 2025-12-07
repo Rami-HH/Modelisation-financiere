@@ -1,0 +1,53 @@
+FINANCIAL DATASET ANALYSIS
+================================================================================
+
+Dataset shape: 2569 rows × 17 columns
+
+COLUMNS:
+date                            datetime64[ns]
+crude oil ( WTI)                       float64
+Heating Oil                            float64
+Conventional Gasoline                  float64
+ RBOB                                  float64
+Ultra-Low Sulfur CARB Diesel           float64
+Kerosene-Type Jet Fuel                 float64
+Propane                                float64
+Natural GAZ                            float64
+DJIA                                    object
+NASDAQ                                  object
+sp500                                   object
+bitcoin                                 object
+USD FUTURE INDEX                       float64
+gold                                    object
+Silver                                 float64
+ copper                                float64
+
+================================================================================
+STATISTICAL SUMMARY:
+                                date  crude oil ( WTI)  Heating Oil   Conventional Gasoline         RBOB  Ultra-Low Sulfur CARB Diesel  Kerosene-Type Jet Fuel     Propane   Natural GAZ  USD FUTURE INDEX       Silver       copper
+count                           2569       2505.000000   2569.000000            2569.000000  2568.000000                   2564.000000             2568.000000  2562.000000  2516.000000       2516.000000  2516.000000  2516.000000
+mean   2020-01-03 13:55:11.327364608         62.095126      2.010637               1.968033     2.139924                      2.128661                1.967736     0.730087     3.195873         98.077200    20.300121     3.261783
+min              2015-01-02 00:00:00        -36.980000      0.562000               0.434000     0.293000                      0.566000                0.407000     0.203000     1.544000         88.505000    11.772000     1.943500
+25%              2017-07-05 00:00:00         48.480000      1.496000               1.543000     1.677750                      1.619000                1.465750     0.513000     2.462250         94.524000    16.374500     2.631000
+50%              2020-01-07 00:00:00         59.930000      1.898000               1.905000     2.089000                      2.033500                1.877000     0.701000     2.814000         97.206500    18.361500     3.073500
+75%              2022-07-04 00:00:00         74.260000      2.319000               2.315000     2.487250                      2.440000                2.278000     0.887500     3.232000        101.789250    24.050750     3.980125
+max              2024-12-31 00:00:00        123.640000      5.152000               4.509000     4.968000                      4.719000                5.066000     1.615000     9.647000        114.047000    35.041000     5.106000
+std                              NaN         18.389380      0.731783               0.601646     0.679083                      0.715283                0.708123     0.256789     1.425794          4.917052     4.836195     0.785926
+
+================================================================================
+MISSING VALUES:
+                              Missing Count  Percentage
+crude oil ( WTI)                         64    2.491242
+ RBOB                                     1    0.038926
+Ultra-Low Sulfur CARB Diesel              5    0.194628
+Kerosene-Type Jet Fuel                    1    0.038926
+Propane                                   7    0.272480
+Natural GAZ                              53    2.063060
+DJIA                                     53    2.063060
+NASDAQ                                   53    2.063060
+sp500                                    53    2.063060
+bitcoin                                  53    2.063060
+USD FUTURE INDEX                         53    2.063060
+gold                                     53    2.063060
+Silver                                   53    2.063060
+ copper                                  53    2.063060

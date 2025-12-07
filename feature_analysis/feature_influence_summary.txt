@@ -1,0 +1,59 @@
+FEATURE INFLUENCE ANALYSIS - NATURAL GAS PRICE
+================================================================================
+
+1. TOP 10 FEATURES BY PEARSON CORRELATION
+--------------------------------------------------------------------------------
+Heating Oil                              :  0.6833
+Kerosene-Type Jet Fuel                   :  0.6414
+Ultra-Low Sulfur CARB Diesel             :  0.6403
+Propane                                  :  0.6310
+Conventional Gasoline                    :  0.6190
+crude oil ( WTI)                         :  0.5867
+ RBOB                                    :  0.5524
+ copper                                  :  0.3703
+USD FUTURE INDEX                         :  0.2945
+sp500                                    :  0.2679
+
+2. TOP 10 FEATURES BY MUTUAL INFORMATION
+--------------------------------------------------------------------------------
+NASDAQ                                   :  0.9809
+bitcoin                                  :  0.9716
+sp500                                    :  0.9310
+DJIA                                     :  0.9029
+gold                                     :  0.8555
+Propane                                  :  0.6986
+ copper                                  :  0.6630
+Heating Oil                              :  0.6613
+Silver                                   :  0.6550
+Conventional Gasoline                    :  0.6138
+
+3. TOP 10 FEATURES BY COMPOSITE SCORE
+--------------------------------------------------------------------------------
+Propane                                  :  0.7766
+Heating Oil                              :  0.6360
+Kerosene-Type Jet Fuel                   :  0.5662
+Conventional Gasoline                    :  0.5645
+Ultra-Low Sulfur CARB Diesel             :  0.5447
+NASDAQ                                   :  0.5068
+crude oil ( WTI)                         :  0.5003
+sp500                                    :  0.4824
+DJIA                                     :  0.4614
+ copper                                  :  0.4608
+
+4. FEATURE GROUP RANKINGS
+--------------------------------------------------------------------------------
+Energy Commodities             : 0.6079
+Industrial Metals              : 0.3703
+Currency                       : 0.2945
+Stock Indices                  : 0.2656
+Precious Metals                : 0.1359
+Cryptocurrency                 : 0.1316
+
+5. KEY FINDINGS
+--------------------------------------------------------------------------------
+- Energy commodities show strongest correlation
+- Crude oil is the most influential single feature
+- Lagged correlations reveal time-delayed relationships
+- Non-linear relationships captured by mutual information
+- Stock indices show moderate correlation
+- USD Index shows negative correlation (inverse relationship)

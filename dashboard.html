@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Dataset Analysis Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .visualization-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 25px;
+        }
+
+        .viz-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .viz-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .viz-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .viz-card img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .viz-card img:hover {
+            transform: scale(1.02);
+        }
+
+        .viz-description {
+            color: #666;
+            margin-top: 15px;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        footer p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .visualization-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Financial Dataset Analysis Dashboard</h1>
+            <p class="subtitle">Comprehensive Analysis of Energy, Commodities, and Financial Markets (2015-2024)</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">2,569</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">17</div>
+                    <div class="stat-label">Assets Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">10</div>
+                    <div class="stat-label">Years of Data</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">10</div>
+                    <div class="stat-label">Visualizations</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('overview')">📈 Overview</button>
+            <button class="tab-button" onclick="showTab('energy')">⚡ Energy</button>
+            <button class="tab-button" onclick="showTab('markets')">💹 Markets</button>
+            <button class="tab-button" onclick="showTab('analysis')">🔍 Analysis</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="visualization-grid">
+                <div class="viz-card full-width">
+                    <h3>🌍 Energy Commodities Price Trends</h3>
+                    <img src="visualizations/01_energy_commodities_trends.png" alt="Energy Commodities Trends">
+                    <p class="viz-description">
+                        Comprehensive view of 8 major energy commodities including Crude Oil (WTI), Heating Oil, Gasoline, 
+                        Natural Gas, and more. Shows price movements from 2015 to 2024, highlighting the volatility in 
+                        energy markets, particularly during the COVID-19 pandemic and subsequent recovery.
+                    </p>
+                </div>
+
+                <div class="viz-card full-width">
+                    <h3>📊 Correlation Matrix - All Financial Assets</h3>
+                    <img src="visualizations/04_correlation_heatmap.png" alt="Correlation Heatmap">
+                    <p class="viz-description">
+                        Detailed correlation analysis showing relationships between all tracked assets. Strong positive 
+                        correlations appear among energy products, while alternative assets like Bitcoin show unique 
+                        correlation patterns. This helps identify diversification opportunities and risk factors.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Energy Tab -->
+        <div id="energy" class="tab-content">
+            <div class="visualization-grid">
+                <div class="viz-card full-width">
+                    <h3>🛢️ Crude Oil vs Natural Gas Comparison</h3>
+                    <img src="visualizations/05_oil_vs_gas.png" alt="Oil vs Gas">
+                    <p class="viz-description">
+                        Direct comparison of the two most important energy commodities. While both show similar trends, 
+                        natural gas exhibits higher volatility. The chart reveals how these commodities often move together 
+                        but can diverge during supply disruptions or seasonal demand changes.
+                    </p>
+                </div>
+
+                <div class="viz-card">
+                    <h3>📊 Yearly Average Prices</h3>
+                    <img src="visualizations/08_yearly_averages.png" alt="Yearly Averages">
+                    <p class="viz-description">
+                        Year-over-year comparison showing the evolution of key assets. Notable trends include the 2020 
+                        oil price crash, Bitcoin's explosive growth, and gold's steady appreciation as a safe-haven asset.
+                    </p>
+                </div>
+
+                <div class="viz-card">
+                    <h3>📉 Price Distribution Analysis</h3>
+                    <img src="visualizations/06_price_distributions.png" alt="Price Distributions">
+                    <p class="viz-description">
+                        Statistical distribution of prices for all major assets. Shows mean and median values, helping 
+                        identify typical price ranges and outliers. Bitcoin shows the widest distribution, reflecting 
+                        its high volatility.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Markets Tab -->
+        <div id="markets" class="tab-content">
+            <div class="visualization-grid">
+                <div class="viz-card full-width">
+                    <h3>📈 Stock Market Indices Performance</h3>
+                    <img src="visualizations/02_stock_indices_comparison.png" alt="Stock Indices">
+                    <p class="viz-description">
+                        Normalized comparison of DJIA, NASDAQ, and S&P 500 indices. NASDAQ shows the strongest growth, 
+                        driven by technology stocks. All indices show the March 2020 crash and subsequent V-shaped recovery, 
+                        followed by continued growth through 2024.
+                    </p>
+                </div>
+
+                <div class="viz-card">
+                    <h3>💰 Alternative Assets: Bitcoin vs Precious Metals</h3>
+                    <img src="visualizations/03_alternative_assets.png" alt="Alternative Assets">
+                    <p class="viz-description">
+                        Comparison of Bitcoin, Gold, and Silver as alternative investment assets. Bitcoin shows exponential 
+                        growth but with extreme volatility, while precious metals demonstrate more stable, gradual appreciation.
+                    </p>
+                </div>
+
+                <div class="viz-card">
+                    <h3>💵 USD Index vs Gold</h3>
+                    <img src="visualizations/09_usd_vs_gold.png" alt="USD vs Gold">
+                    <p class="viz-description">
+                        Demonstrates the classic inverse relationship between the US Dollar and gold prices. When the 
+                        dollar strengthens, gold typically weakens, and vice versa, making gold an effective hedge 
+                        against dollar depreciation.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div id="analysis" class="tab-content">
+            <div class="visualization-grid">
+                <div class="viz-card full-width">
+                    <h3>📊 30-Day Rolling Volatility Analysis</h3>
+                    <img src="visualizations/07_volatility_analysis.png" alt="Volatility Analysis">
+                    <p class="viz-description">
+                        Rolling volatility comparison showing risk levels across different asset classes. Bitcoin exhibits 
+                        the highest volatility, while gold remains relatively stable. Crude oil shows periodic spikes 
+                        during geopolitical events and supply disruptions.
+                    </p>
+                </div>
+
+                <div class="viz-card full-width">
+                    <h3>📋 Statistical Summary Table</h3>
+                    <img src="visualizations/10_summary_statistics.png" alt="Summary Statistics">
+                    <p class="viz-description">
+                        Comprehensive statistical summary including mean, standard deviation, quartiles, and extremes 
+                        for all tracked assets. This table provides quick reference for typical price ranges and 
+                        variability measures.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>
+                <span class="highlight">Dataset:</span> 2,569 daily observations across 17 financial assets<br>
+                <span class="highlight">Period:</span> January 2015 - December 2024<br>
+                <span class="highlight">Coverage:</span> Energy commodities, Stock indices, Cryptocurrencies, Precious metals, Currency indices
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Add smooth scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const vizCards = document.querySelectorAll('.viz-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 0.5s ease';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            vizCards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

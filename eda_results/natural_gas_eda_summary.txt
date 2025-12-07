@@ -1,0 +1,33 @@
+NATURAL GAS PRICE - EDA SUMMARY
+================================================================================
+
+1. DATASET OVERVIEW
+--------------------------------------------------------------------------------
+Total observations: 2516
+Date range: 2015-01-02 00:00:00 to 2024-10-16 00:00:00
+
+2. STATISTICS
+--------------------------------------------------------------------------------
+Mean: $3.196
+Median: $2.814
+Std Dev: $1.426
+Min: $1.544
+Max: $9.647
+
+3. OUTLIERS
+--------------------------------------------------------------------------------
+Z-score outliers: 79
+IQR outliers: 310
+
+4. STATIONARITY
+--------------------------------------------------------------------------------
+ADF Statistic: -2.9433
+p-value: 0.0405
+Result: STATIONARY
+
+5. KEY FINDINGS
+--------------------------------------------------------------------------------
+- High volatility with significant price spikes
+- Clear seasonal pattern (winter peaks)
+- Strong autocorrelation
+- Multiple outliers from major events
